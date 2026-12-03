@@ -24,14 +24,10 @@ from .models import Commande, EtapeTraitement, StatutCommande
 
 @formation_sanitaire_only_required
 def panier(request):
-    from catalogue import espace_fosa
-    from catalogue.services import annoter_fiches
-
-    fosa = request.user.formation_sanitaire
-    commande = services.get_panier(fosa)
-    quantites = dict(commande.lignes.values_list("produit_id", "quantite"))
-    suggestions = annoter_fiches(espace_fosa.suggestions(fosa, exclure_ids=list(quantites)), quantites, fosa)
-    return render(request, "commandes/panier.html", {"commande": commande, "suggestions": suggestions})
+    # Le panier ne montre que les produits choisis : les suggestions ont leur propre
+    # page (catalogue/views_espace.py suggestions, menu Mon espace).
+    commande = services.get_panier(request.user.formation_sanitaire)
+    return render(request, "commandes/panier.html", {"commande": commande})
 
 
 @formation_sanitaire_only_required

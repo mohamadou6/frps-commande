@@ -12,6 +12,7 @@ urlpatterns = [
     path("promotions/<int:promotion_id>/arreter/", views.arreter_promotion, name="arreter_promotion"),
     path("promotions/baisse/<int:produit_id>/masquer/", views.masquer_baisse, name="masquer_baisse"),
     # Espace FOSA
+    path("suggestions/", views_espace.suggestions, name="suggestions"),
     path("alertes/", views_espace.alertes, name="alertes"),
     path("alertes/<int:produit_id>/demander/", views_espace.demander_alerte, name="demander_alerte"),
     path("alertes/<int:produit_id>/annuler/", views_espace.annuler_alerte, name="annuler_alerte"),

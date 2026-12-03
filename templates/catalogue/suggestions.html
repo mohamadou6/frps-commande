@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Suggestions - Commande FRPS{% endblock %}
+{% block content %}
+<h1 class="h4 app-titre mb-1">💡 Vous pourriez aussi avoir besoin de</h1>
+<p class="app-sous-titre text-muted small mb-3">
+    Produits choisis d'après ce que commandent les autres formations sanitaires : ceux qui vont
+    souvent avec votre panier, puis les plus demandés dans votre district ces 90 derniers jours.
+</p>
+
+{% if produits %}
+{# data-ajout-instantane : « Ajouter » met au panier sans recharger la page (js/app.js). #}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 catalogue-grille" data-ajout-instantane>
+    {% for produit in produits %}
+    {% include "catalogue/_fiche_produit.html" with retour_ici=True %}
+    {% endfor %}
+</div>
+{% else %}
+<div class="app-carte p-4 text-center text-muted">
+    Pas encore de suggestion pour vous : elles s'appuient sur les commandes des 90 derniers jours.
+    <a href="{% url 'catalogue:liste' %}">Parcourir le catalogue</a>.
+</div>
+{% endif %}
+{% endblock %}

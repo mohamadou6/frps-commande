@@ -1,5 +1,5 @@
-"""Pages de l'espace FOSA : alertes de retour en stock, produits habituels et
-commande mensuelle programmée."""
+"""Pages de l'espace FOSA : suggestions, alertes de retour en stock, produits
+habituels et commande mensuelle programmée."""
 
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
@@ -36,6 +36,20 @@ def _signaler_mise_au_panier(request, ajoutes, reduits, indisponibles, origine):
         messages.warning(request, "Quantité réduite au stock disponible : " + ", ".join(reduits) + ".")
     if indisponibles:
         messages.warning(request, "Indisponible(s) pour le moment : " + ", ".join(indisponibles) + ".")
+
+
+# ---------- Suggestions ----------
+
+
+@formation_sanitaire_only_required
+def suggestions(request):
+    """Page à part, ouverte depuis le menu Mon espace : le panier ne montre que les
+    produits choisis, et en tête du catalogue elles repoussaient la liste des produits."""
+    fosa = request.user.formation_sanitaire
+    quantites = _quantites_panier(fosa)
+    produits = espace_fosa.suggestions(fosa, exclure_ids=list(quantites), limite=12)
+    services.annoter_fiches(produits, quantites, fosa)
+    return render(request, "catalogue/suggestions.html", {"produits": produits})
 
 
 # ---------- Alertes de retour en stock ----------

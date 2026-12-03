@@ -74,11 +74,12 @@
                 <a class="nav-link" href="{% url 'catalogue:habituels' %}"{% if nom == "habituels" %} aria-current="page"{% endif %}>⭐ <span class="libelle-long">Mes habituels</span><span class="libelle-court">Habituels</span></a>
                 {# Regroupés : la barre de la FOSA débordait dès 1 200 px avec une entrée de plus. #}
                 <div class="dropdown">
-                    <a class="nav-link dropdown-toggle{% if ns == "reclamations" or nom == "alertes" %} actif{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle{% if ns == "reclamations" or nom == "alertes" or nom == "suggestions" %} actif{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         👤 Mon espace
                         {% if reclamations_non_lues_count %}<span class="badge bg-danger">{{ reclamations_non_lues_count }}</span>{% endif %}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-xl-end">
+                        <li><a class="dropdown-item" href="{% url 'catalogue:suggestions' %}">💡 Suggestions</a></li>
                         <li><a class="dropdown-item" href="{% url 'catalogue:alertes' %}">🔔 Mes alertes de stock</a></li>
                         <li><a class="dropdown-item" href="{% url 'catalogue:habituels' %}#commande-mensuelle">📅 Commande mensuelle</a></li>
                         <li><a class="dropdown-item" href="{% url 'reclamations:liste' %}">💬 Réclamations{% if reclamations_non_lues_count %} <span class="badge bg-danger">{{ reclamations_non_lues_count }}</span>{% endif %}</a></li>

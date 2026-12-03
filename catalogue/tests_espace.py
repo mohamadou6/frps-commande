@@ -196,9 +196,20 @@ class SuggestionsTests(EspaceFosaBase):
         Produit.objects.filter(pk=self.zinc.pk).update(stock_disponible=0)
         self.assertNotIn(self.zinc.pk, [p.pk for p in espace_fosa.suggestions(self.fosa)])
 
-    def test_affichees_sur_la_page_du_panier(self):
-        page = self.client.get(reverse("commandes:panier"))
+    def test_page_suggestions(self):
+        page = self.client.get(reverse("catalogue:suggestions"))
         self.assertContains(page, "Vous pourriez aussi avoir besoin de")
+        self.assertContains(page, self.zinc.nom)
+
+    def test_page_suggestions_exclut_le_panier(self):
+        commandes_services.ajouter_produit(commandes_services.get_panier(self.fosa), self.zinc, 1)
+        page = self.client.get(reverse("catalogue:suggestions"))
+        self.assertNotContains(page, self.zinc.nom)
+
+    def test_ni_dans_le_panier_ni_dans_le_catalogue(self):
+        for nom_url in ("commandes:panier", "catalogue:liste"):
+            page = self.client.get(reverse(nom_url))
+            self.assertNotContains(page, "Vous pourriez aussi avoir besoin de")
 
 
 class CommandeMensuelleTests(EspaceFosaBase):

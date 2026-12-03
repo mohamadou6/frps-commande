@@ -1076,6 +1076,41 @@ a.card:hover {
 .bouton-habituel { font-size: .8rem; text-decoration: none; color: var(--app-texte-2); }
 .bouton-habituel.actif { color: #b7791f; font-weight: 600; }
 .suggestion-raison { color: var(--app-vert-actif); }
+
+/* Encart coloré (panier) : fond teinté, trait d'accent à gauche, icône emoji dans un
+   rond. Les tableaux restent sur fond de surface et s'en détachent. La couleur vient
+   d'une variante (.encart-vert), mode sombre compris : en ajouter une au besoin. */
+.encart {
+    background: var(--encart-fond);
+    border: 1px solid var(--encart-bord);
+    border-left: 6px solid var(--encart-accent);
+    border-radius: 16px;
+    box-shadow: var(--app-ombre);
+    padding: 1.25rem;
+}
+.encart-vert { --encart-fond: #e6f5ec; --encart-bord: #bfe3cf; --encart-accent: #0f9d58; --encart-texte: #0b5e36; }
+[data-bs-theme="dark"] .encart-vert { --encart-fond: #10291c; --encart-bord: #1f4a33; --encart-accent: #1fbe6e; --encart-texte: #8fdcb2; }
+.encart-entete { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+.encart-icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.6rem;
+    border-radius: 50%;
+    background: var(--app-surface);
+    box-shadow: 0 0 0 4px var(--encart-bord);
+}
+.encart-titre { font-size: 1.35rem; font-weight: 700; color: var(--encart-texte); margin: 0; }
+.encart-texte { color: var(--encart-texte); opacity: .85; font-size: .9rem; margin: .15rem 0 0; }
+.encart-total { font-size: 1.25rem; font-weight: 700; color: var(--encart-texte); margin: 0; }
+.encart .table-responsive { margin-bottom: 1rem; }
+@media (max-width: 575.98px) {
+    .encart { padding: 1rem .85rem; }
+    .encart-titre { font-size: 1.15rem; }
+    .encart-icone { width: 2.5rem; height: 2.5rem; font-size: 1.3rem; }
+}
 .liste-suggestions { z-index: 1000; max-height: 320px; overflow-y: auto; display: none; }
 
 /* Laisse un élément flexible rétrécir (sinon text-truncate ne coupe rien). */
